@@ -1,0 +1,400 @@
+
+
+
+<?///php include('../config/constant.php'); ?>
+
+<!--<html>--!
+
+<head>
+    <title>User Login</title>
+    <link rel="stylesheet" type="" href="../CSS/Admin.css"/>
+</head>
+
+<body>
+    <div class="login">
+        <h1 class="text-center">Login </h1>
+        <br/><br/>
+
+        //<?///php
+        //if (isset($_SESSION['Login'])) {//
+            //echo $_SESSION['Login'];
+            //unset($_SESSION['Login']);
+        //}
+        //?>
+
+        <form method="POST" action="" class="text-center">
+            Username:
+            <br/>
+            <input type="text" name="username" placeholder=" Enter Username">
+            <br><br>
+            Password:
+            <br/>
+            <input type="password" name="password" placeholder=" Enter Password">
+            <br><br>
+            <input type="submit" name="submit" value="Log In Here">
+            <br><br>
+            <input type="checkbox" id="check">
+            <span>Remember me</span>
+            <br><br>
+            <a href="#"> Forgot Password</a>
+        </form>
+
+        <p class="text-center">Created By -<a href="#"> Dulasi Nethma</a></p>
+    </div>
+</body>
+
+</html>
+
+<//?php
+if (isset($_POST['submit'])) {
+    $Username = mysqli_real_escape_string($conn, $_POST['username']);
+    $Password = $_POST['password'];
+
+    $sql = "SELECT * FROM users WHERE username = '$Username'";
+    $res = mysqli_query($conn, $sql);
+
+    if ($res) {
+        $count = mysqli_num_rows($res);
+        if ($count == 1) {
+            $rows= mysqli_fetch_assoc($res);
+            if (password_verify($Password, $rows['password'])) {
+                $_SESSION['user'] = $Username;
+                header('location:' . SITEURL . 'Admin/');
+            } else {
+                $_SESSION['Login'] = "<div class='error text-center'>Invalid Password!</div>";
+                header('location:' . SITEURL . 'Admin/login.php');
+            }
+        } else {
+            $_SESSION['Login'] = "<div class='error text-center'>Invalid Username!</div>";
+            header('location:' . SITEURL . 'Admin/login.php');
+        }
+    } else {
+        $_SESSION['Login'] = "<div class='error text-center'>Login Failed! Please try again.</div>";
+        header('location:' . SITEURL . 'Admin/login.php');
+    }
+}
+?>
+
+
+
+<?//php include("partials/menu.php");?>
+
+<div class="main-content">
+<div class="wrapper">
+<h1>Manage Categories</h1>
+
+<br/><br/>
+
+Button to add admin-->
+<!--<a href="<?//php echo SITEURL;?>Admin/add-category.php" class="btn-primary"> Add Category</a>
+
+<br/><br/><br/><br/>
+
+<?//php
+//if(isset($_SESSION['add'])) {
+            //echo $_SESSION['add'];
+            ///unset($_SESSION['add']);
+
+        //}
+        //?>
+//
+         <!-- <table class="tbl-full">
+            
+           <tr>
+                <th>ID</th>
+                <th>Name</th>
+                <th>Image</th> 
+                <th>Featured</th>
+                <th>Active</th>
+                <th>Actions</th>
+            </tr>
+
+            <?//php
+
+            //query to get all categories fromdatabse
+            //$sql = "SELECT * FROM categories " ;
+
+            //excute query
+            //$res=mysqli_query($conn,$sql);
+
+            // count rows
+            //$count=mysqli_num_rows($res);
+            //create serial number variable and assign value as 1
+            //$id=1;
+
+
+            //cheack weather we have data in datbase or not
+            //if($count> 0)
+            
+            //{
+                //we have data in databse
+                //get the data and display
+                //while($row=mysqli_fetch_assoc($res));
+
+                //{
+                   // $id=$row['id'];
+                   // $categoryname=['categoryname'];
+                   // $image_name=$row['image_name'];
+                   // $featured=$row['featured'];
+                   // $active=$row['active'];
+
+                    //?>
+                        <tr>
+                                 <td><?//php// echo $id++; ?></td>
+                                 <td><?//php // echo $categoryname; ?></td>
+                                 <td>
+                                <?//php
+                                //checkweather image name is available or not
+                                //if($image_name="")
+                                //{
+
+                                    //diplay the image
+                                    //?>
+                                    <img src="<?//php// echo SITEURL;?>images/category/ <?php  echo $image_name;?>" width="100px">
+
+                                    //<?php
+                                //}
+                                //else{
+
+                                    //display the serror message
+                                    //echo "<div class='error'> No image added </div>";
+                                //}
+                                 
+                           
+                //}
+                                //?>
+                                
+                                </td>                                
+                               
+                            <td><?//php echo $featured; ?></td>
+                            <td><?//php echo $active; ?></td>
+                            
+                            <td>
+                                <a href="#" class="btn-secondary">Change Category</a>
+                                <a href ="#" class="btn-secondary">Update Category</a>
+                                <a href ="#" class="btn-danger">Remove Category</a>
+                            </td>
+                          </tr>
+
+
+
+
+
+
+                    <?//php
+
+                //}
+             
+             //else{
+
+                //we do not have data.
+                //we will diplay the message inside the table
+                //?>
+               
+               <tr>
+
+             <td colspan="6"> <div class="error"> No category added </div></td>
+               </tr>
+               
+               
+               
+               <?//php
+            //}
+
+            
+            
+            
+            
+            
+            //?>
+            
+</table>
+
+
+</div>
+</div>
+
+             -->
+
+
+
+
+<?//php include("partials/footer.php");?>
+
+
+<!--<?//php include("partials/menu.php");?>
+
+<div class="main-content">
+<div class="wrapper">
+<h1>Add Categories</h1>
+<br/><br/>
+<?//php
+         //if(isset($_SESSION['add'])) {
+           // echo $_SESSION['add'];
+            //($_SESSION['add']);
+
+             // }
+
+        //if(isset($_SESSION['upload'])) {
+          //echo $_SESSION['upload'];
+          //unset($_SESSION['upload']);
+
+           //}
+        ?>
+<br/><br/>
+
+<form action="" method="POST" enctype="multipart/form-data">
+            <table class="tbl-30">
+                
+                <tr>
+                    <td>Name</td>
+                    <br/>
+                    <td><input type="text" name="categoryname" placeholder=" Enter Username" required></td>
+                </tr>
+                <tr>
+                    <td> Select Image</td>
+                    <br/>
+                    <td><input type="file" name="image"  ></td>
+                </tr>
+                <tr>
+                    <td>Featured :</td>
+                    <br/>
+                    <td><input type="radio" name="featured" value="Yes" >Yes
+                    <input type="radio" name="featured" value="No" >No
+                    </td>
+                </tr>
+                <tr>
+                    <td>Active</td>
+                    <br/>
+                    <td><input type="radio" name="active" value="Yes" >Yes
+                    <input type="radio" name="active" value="No" >No
+                </td>
+                </tr>
+                <tr>
+                <br/> <br/>
+                    <td colspan="2">
+                        <input type="submit" name="submit" value="Add Category" class="btn-secondary">
+                    </td>
+                </tr>
+            </table>
+        </form>
+
+        <?//php
+//if (isset($_POST["submit"])) 
+//{
+    //get the value or name from form
+  //$categoryname = $_POST['categoryname'];
+
+      //for the radio button we need to check weather the button is selected  or not
+  //if// (isset($_POST["featured"])) 
+  //{
+      //get the value from form
+    ///$featured=$_POST['featured'];
+
+  //} 
+  //else
+
+  //{
+    //set the default value
+       //$featured="No";
+
+  //}
+
+  //if (isset($_POST["active"])) 
+  
+  
+  //{
+
+    //$active=$_POST['active'];
+  //}
+  
+ //else
+  //{
+    //$active="No";
+  //}
+
+  //if (isset($_FILES['image']['name'])) 
+ //{
+     //upload the image
+     //to uploade image e need name path and destination path
+      //$image_name=$_FILES['image']['name'];
+
+      //Aut rename image
+      //to upload the extension of our image(jpg,png,gif,etc)e.g. food.jpg
+     // $ext=end(explode('.', $image_name));
+
+      //renmae the image
+      //$image_name="food_Category_".rand(000,900).'.'.$ext;
+//$source_path=$_FILES['image']['tmp_name'];
+
+   // $_detination_path="../images/category/".$source_path;
+
+
+
+   //finally upload the file
+   //$upload=move_uploaded_file($source_path,$_detination_path);
+
+   //if($upload==false)
+   //{
+   // $_SESSION['upload'] = "<div class='error'>Failed to upload !</div>";
+    //redirect to manage category
+    //header("location:" . SITEURL . "Admin/add-category.php");
+     //stop the process
+          // die();
+  // }
+
+
+ //}
+
+  //else
+
+   //{
+  //$image_name="";
+
+  // }
+
+    // create sql query to insert category into database.
+
+
+    //$sql = "INSERT INTO category SET  
+    //categoryname='$categoryname',
+    //image='$image_name',
+    //featured//='$featured' , 
+    //a//ctive//='//$active' " ;
+
+   //excute the query and save in database
+   //$res = mysqli_query($conn, $sql);
+
+   //cheack waether query excuted or not and data add or not 
+    //if ($res == TRUE) 
+    //{
+      //query excuted sucessful
+        //$_SESSION["add"] = "<div class='success'>Category Added Successfully!</div>";
+        //redirect to manage category
+        //header("location:" . SITEURL . "Admin/manage-category.php");
+
+
+    //} 
+    //else 
+    
+   // {
+      ////query excuted unsucessful
+       // $_SESSION["add"] = "<div class='error'>Failed to Add Category </div>";
+
+        //redirect to add category
+        //header("location:" . SITEURL . "Admin/add-category.php");
+    //}
+//}
+
+?>
+
+
+
+
+
+
+
+
+
+</div></div>
+<?//php include("partials/footer.php"); ?>
