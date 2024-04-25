@@ -450,6 +450,8 @@ else{
 <h2>Our Location</h2>
 <section class="contact_sec">
 
+<iframe height="430" width="350" src="https://bot.dialogflow.com/64d9f3cc-10e3-4deb-8cca-88a3b9842931"></iframe>
+
 <iframe src="https://www.google.com/maps/embed?pb=!1m14!1m8!1m3!1d15844.606926373297!2d79.8616073!3d6.8724162!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3ae25bb98c6b492b%3A0x61db3f161d0bcdd7!2sJaya%20Gandhi%20Lodge!5e0!3m2!1sen!2slk!4v1710690727368!5m2!1sen!2slk" width="400" height="300" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
 
 <!-- Contact Details -->
